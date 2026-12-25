@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 4 English Quiz - مدرسة العماد</title>
+    <!-- Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for English & Cairo for crisp Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f5f3ff 100%);
+            min-height: 100vh;
+        }
+        .arabic-text {
+            font-family: 'Cairo', sans-serif;
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(59, 130, 246, 0.25);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .correct-pulse {
+            animation: pulseGreen 0.5s ease;
+        }
+        @keyframes pulseGreen {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Main Container -->
+    <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- Header Card -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-sm border border-white p-5 sm:p-6 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-md shrink-0">
+                    📚
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Grade 4 English Quiz</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium">Choose, Fill in the Blanks & Match</p>
+                    <p class="arabic-text text-xs sm:text-sm text-indigo-700 font-extrabold mt-1">مدرسة العماد • المدرس عمار الرنتيسي</p>
+                </div>
+            </div>
+            <!-- Score Badge -->
+            <div id="score-badge" class="hidden items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-2xl font-bold text-sm border border-blue-100 shrink-0">
+                <span>⭐ Score:</span>
+                <span id="current-score" class="text-base">0</span>
+                <span class="text-blue-400">/</span>
+                <span id="total-questions-badge">0</span>
+            </div>
+        </header>
+
+        <!-- Start Screen -->
+        <main id="start-screen" class="bg-white rounded-3xl shadow-xl shadow-blue-900/5 border border-slate-100 p-6 sm:p-10 text-center animate-fade-in">
+            <div class="w-20 h-20 mx-auto bg-indigo-50 rounded-3xl flex items-center justify-center text-4xl mb-5 shadow-inner">
+                🎯
+            </div>
+            <div class="arabic-text inline-block bg-indigo-50 border border-indigo-100 text-indigo-800 px-5 py-2 rounded-full text-sm sm:text-base font-extrabold mb-5 shadow-sm">
+                مدرسة العماد — إعداد: المدرس عمار الرنتيسي
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Ready to Practice English?</h2>
+            <p class="text-slate-600 max-w-md mx-auto mb-8 text-sm sm:text-base leading-relaxed">
+                This interactive quiz mixes all the exercises from your worksheets with extra practice questions!
+            </p>
+
+            <!-- Quiz Breakdown Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto mb-8">
+                <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3">
+                    <div class="text-xl mb-1">🔘</div>
+                    <div class="font-bold text-sky-900 text-sm">2-Choice MCQ</div>
+                    <div class="text-xs text-sky-600">Original + Extra</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3">
+                    <div class="text-xl mb-1">✏️</div>
+                    <div class="font-bold text-amber-900 text-sm">Fill in the Blanks</div>
+                    <div class="text-xs text-amber-600">With Word Banks</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
+                    <div class="text-xl mb-1">🔗</div>
+                    <div class="font-bold text-emerald-900 text-sm">Matching</div>
+                    <div class="text-xs text-emerald-600">Places & Purposes</div>
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+                <label class="flex items-center gap-2 cursor-pointer bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200 hover:bg-slate-100 transition">
+                    <input type="checkbox" id="shuffle-toggle" checked class="w-4 h-4 accent-blue-600 rounded">
+                    <span class="text-sm font-semibold text-slate-700">Shuffle questions</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200 hover:bg-slate-100 transition">
+                    <input type="checkbox" id="extra-toggle" checked class="w-4 h-4 accent-blue-600 rounded">
+                    <span class="text-sm font-semibold text-slate-700">Include extra similar questions</span>
+                </label>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-500/30 transition transform hover:-translate-y-0.5 text-lg">
+                Start Quiz 🚀
+            </button>
+        </main>
+
+        <!-- Active Quiz Screen -->
+        <section id="quiz-screen" class="hidden">
+            <!-- Progress Bar -->
+            <div class="mb-5">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-600 mb-2 px-1">
+                    <span id="question-counter">Exercise 1 of 40</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="w-full bg-white/80 rounded-full h-3 p-0.5 shadow-inner border border-slate-200/60">
+                    <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-white rounded-3xl shadow-xl shadow-blue-900/5 border border-slate-100 p-6 sm:p-8 animate-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <span id="q-type-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-700">
+                        Choose the correct answer
+                    </span>
+                    <span id="q-source-badge" class="text-xs font-semibold text-slate-400"></span>
+                </div>
+
+                <!-- Dynamic Content Area -->
+                <div id="question-content"></div>
+
+                <!-- Feedback Banner -->
+                <div id="feedback-box" class="hidden mt-6 p-4 rounded-2xl font-semibold text-sm sm:text-base flex items-center gap-3"></div>
+
+                <!-- Next Button -->
+                <div class="mt-6 flex justify-end">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl shadow-md transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        Next Question <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="result-screen" class="hidden bg-white rounded-3xl shadow-xl shadow-blue-900/5 border border-slate-100 p-6 sm:p-10 text-center animate-fade-in">
+            <div id="result-emoji" class="text-6xl mb-4">🏆</div>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Awesome Job!</h2>
+            <p id="result-subtitle" class="text-slate-600 mb-6 text-sm sm:text-base">You completed the Grade 4 English Quiz.</p>
+
+            <!-- Big Score Circle -->
+            <div class="inline-flex flex-col items-center justify-center w-36 h-36 rounded-full bg-gradient-to-br from-blue-50 to-indigo-50 border-4 border-blue-500/20 mb-8 shadow-inner">
+                <span id="final-score" class="text-4xl font-extrabold text-blue-600">0</span>
+                <span id="final-total" class="text-sm font-bold text-slate-400">out of 0</span>
+                <span id="final-percent" class="text-xs font-extrabold text-indigo-600 mt-1">0%</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-500/25 transition">
+                    Play Again 🔄
+                </button>
+                <button onclick="copyShareLink()" class="w-full sm:w-auto px-8 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-2xl transition flex items-center justify-center gap-2">
+                    <span>🔗</span> Share Link
+                </button>
+            </div>
+            <p id="copy-msg" class="hidden text-emerald-600 text-xs font-bold mt-3">Link copied to clipboard!</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="arabic-text text-center mt-8 text-xs sm:text-sm text-slate-500 font-bold">
+            مدرسة العماد • المدرس عمار الرنتيسي
+        </footer>
+    </div>
+
+    <script>
+        const BASE_QUESTIONS = [
+            { type: 'mcq', source: 'Worksheet 1', q: '_____ do you live?', options: ['What', 'Where'], answer: 'Where' },
+            { type: 'mcq', source: 'Worksheet 1', q: '_____ you like your house?', options: ['Do', 'Does'], answer: 'Do' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I live _____ a country.', options: ['in', 'on'], answer: 'in' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'My uncle _____ in a city.', options: ['live', 'lives'], answer: 'lives' },
+            { type: 'mcq', source: 'Worksheet 1', q: "It's _____ the river.", options: ['on', 'by'], answer: 'by' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I live _____ a farm.', options: ['on', 'in'], answer: 'on' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'The villa is _____ the river.', options: ['by', 'on'], answer: 'by' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I live _____ Aleppo.', options: ['in', 'on'], answer: 'in' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I usually _____ to the park.', options: ['go', 'goes'], answer: 'go' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'Sami _____ stories.', options: ['like', 'likes'], answer: 'likes' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'My father _____ me.', options: ['help', 'helps'], answer: 'helps' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'Ruba often _____ to music.', options: ['listen', 'listens'], answer: 'listens' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'What _____ he like?', options: ['do', 'does'], answer: 'does' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I like _____ to music.', options: ['listen', 'listening'], answer: 'listening' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I love _____.', options: ['run', 'running'], answer: 'running' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I prefer _____ TV.', options: ['watching', 'watch'], answer: 'watching' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'He _____ playing tennis.', options: ['likes', 'liking'], answer: 'likes' },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I play it _____ the weekend.', options: ['at', 'on'], answer: 'at' },
+            { type: 'mcq', source: 'Worksheet 1', q: '_____ your favourite hobby?', options: ['What', "What's"], answer: "What's" },
+            { type: 'mcq', source: 'Worksheet 1', q: 'I read a book _____ the morning.', options: ['in', 'on'], answer: 'in' },
+            { type: 'mcq', source: 'Worksheet 4', q: 'I usually _____ TV in the evening.', options: ['watch', 'watches'], answer: 'watch' },
+            { type: 'mcq', source: 'Worksheet 4', q: 'Sami likes _____ stories.', options: ['read', 'reading'], answer: 'reading' },
+            { type: 'mcq', source: 'Worksheet 4', q: 'My father sometimes _____ me with my homework.', options: ['help', 'helps'], answer: 'helps' },
+            { type: 'mcq', source: 'Worksheet 4', q: 'Ruba often _____ to music in her bedroom.', options: ['listens', 'listen'], answer: 'listens' },
+            { type: 'mcq', source: 'Worksheet 6', q: 'Mike is _____ the Net.', options: ['surfing', 'reading'], answer: 'surfing' },
+            { type: 'mcq', source: 'Worksheet 6', q: 'My mother is _____ in the kitchen.', options: ['cooking', 'playing'], answer: 'cooking' },
+            { type: 'mcq', source: 'Worksheet 6', q: 'My friend is _____ his homework.', options: ['doing', 'washing'], answer: 'doing' },
+            {
+                type: 'fill_group',
+                source: 'Worksheet 2',
+                title: 'Fill in with these verbs:',
+                wordBank: ['Go', 'Be', 'Go past', 'Turn'],
+                items: [
+                    { sentence: '_____ straight on.', answer: 'Go' },
+                    { sentence: '_____ left.', answer: 'Turn' },
+                    { sentence: '_____ careful when you cross the road.', answer: 'Be' },
+                    { sentence: '_____ the supermarket.', answer: 'Go past' }
+                ]
+            },
+            {
+                type: 'fill_group',
+                source: 'Worksheet 3',
+                title: 'Fill in the spaces with (on / in / by):',
+                wordBank: ['on', 'in', 'by'],
+                allowReuse: true,
+                items: [
+                    { sentence: "My friend's house is _____ Aleppo.", answer: 'in' },
+                    { sentence: 'We live in a big house _____ the country.', answer: 'in' },
+                    { sentence: 'My uncle lives _____ a farm.', answer: 'on' },
+                    { sentence: 'Sam and Tala live in a small village _____ the sea.', answer: 'by' },
+                    { sentence: "I'd like to live _____ a big city.", answer: 'in' }
+                ]
+            },
+            {
+                type: 'fill_group',
+                source: 'Worksheet 4',
+                title: 'Fill in the spaces with the correct word:',
+                wordBank: ['goes', 'favourite', 'amazing', 'parents'],
+                items: [
+                    { sentence: "Rami's _____ hobby is taking photos.", answer: 'favourite' },
+                    { sentence: 'He always _____ to different places.', answer: 'goes' },
+                    { sentence: 'He goes with his _____.', answer: 'parents' },
+                    { sentence: 'It is _____ to take photos of small things.', answer: 'amazing' }
+                ]
+            },
+            {
+                type: 'matching',
+                source: 'Worksheet 5',
+                title: 'Read and match the place with the reason:',
+                pairs: [
+                    { left: 'We go to the bank', right: 'to cash a cheque.' },
+                    { left: 'We go to the restaurant', right: 'to have lunch.' },
+                    { left: 'We go to the cinema', right: 'to see films.' },
+                    { left: 'We go to the bakery', right: 'to buy some bread.' },
+                    { left: 'We visit the museum', right: 'to see old things.' }
+                ]
+            }
+        ];
+
+        const EXTRA_QUESTIONS = [
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'Where _____ she live?', options: ['do', 'does'], answer: 'does' },
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'My aunt lives _____ a village.', options: ['in', 'on'], answer: 'in' },
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'They live _____ the sea.', options: ['by', 'in'], answer: 'by' },
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'Ahmad _____ swimming every Friday.', options: ['go', 'goes'], answer: 'goes' },
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'She prefers _____ books.', options: ['read', 'reading'], answer: 'reading' },
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'We love _____ football.', options: ['play', 'playing'], answer: 'playing' },
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'I brush my teeth _____ the morning.', options: ['in', 'at'], answer: 'in' },
+            { type: 'mcq', source: 'Extra Practice ⭐', q: 'My brother is _____ his car.', options: ['washing', 'reading'], answer: 'washing' },
+            {
+                type: 'matching',
+                source: 'Extra Practice ⭐',
+                title: 'Extra Match: Match the place with the action:',
+                pairs: [
+                    { left: 'We go to the library', right: 'to borrow books.' },
+                    { left: 'We go to the hospital', right: 'to see a doctor.' },
+                    { left: 'We go to the park', right: 'to play and relax.' },
+                    { left: 'We go to the supermarket', right: 'to buy food.' }
+                ]
+            },
+            {
+                type: 'fill_group',
+                source: 'Extra Practice ⭐',
+                title: 'Extra Practice: Fill in the directions:',
+                wordBank: ['Turn', 'Go', 'Cross', 'Stop'],
+                items: [
+                    { sentence: '_____ right at the corner.', answer: 'Turn' },
+                    { sentence: '_____ straight past the school.', answer: 'Go' },
+                    { sentence: '_____ the street safely.', answer: 'Cross' },
+                    { sentence: '_____ when the light is red.', answer: 'Stop' }
+                ]
+            }
+        ];
+
+        let quizItems = [];
+        let currentIndex = 0;
+        let totalScore = 0;
+        let totalPossiblePoints = 0;
+        let matchSelections = { left: null, right: null };
+        let matchedCount = 0;
+        let matchScoreForThisQuestion = 0;
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz() {
+            const shouldShuffle = document.getElementById('shuffle-toggle').checked;
+            const includeExtra = document.getElementById('extra-toggle').checked;
+
+            quizItems = includeExtra ? [...BASE_QUESTIONS, ...EXTRA_QUESTIONS] : [...BASE_QUESTIONS];
+            if (shouldShuffle) quizItems = shuffle(quizItems);
+
+            totalPossiblePoints = 0;
+            quizItems.forEach(item => {
+                if (item.type === 'mcq') totalPossiblePoints += 1;
+                else if (item.type === 'fill_group') totalPossiblePoints += item.items.length;
+                else if (item.type === 'matching') totalPossiblePoints += item.pairs.length;
+            });
+
+            currentIndex = 0;
+            totalScore = 0;
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('score-badge').classList.remove('hidden');
+            document.getElementById('score-badge').classList.add('flex');
+
+            updateScoreUI();
+            renderQuestion();
+        }
+
+        function updateScoreUI() {
+            document.getElementById('current-score').textContent = totalScore;
+            document.getElementById('total-questions-badge').textContent = totalPossiblePoints;
+        }
+
+        function updateProgressUI() {
+            const total = quizItems.length;
+            const pct = Math.round(((currentIndex) / total) * 100);
+            document.getElementById('question-counter').textContent = `Exercise ${currentIndex + 1} of ${total}`;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderQuestion() {
+            updateProgressUI();
+            const q = quizItems[currentIndex];
+            const contentDiv = document.getElementById('question-content');
+            const feedbackBox = document.getElementById('feedback-box');
+            const nextBtn = document.getElementById('next-btn');
+            const typeBadge = document.getElementById('q-type-badge');
+            const sourceBadge = document.getElementById('q-source-badge');
+
+            feedbackBox.classList.add('hidden');
+            feedbackBox.innerHTML = '';
+            nextBtn.classList.add('hidden');
+            sourceBadge.textContent = q.source || '';
+
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-fade-in');
+            void card.offsetWidth;
+            card.classList.add('animate-fade-in');
+
+            if (q.type === 'mcq') {
+                typeBadge.textContent = '🔘 Multiple Choice (2 Options)';
+                typeBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700';
+                renderMCQ(q, contentDiv);
+            } else if (q.type === 'fill_group') {
+                typeBadge.textContent = '✏️ Fill in the Blanks';
+                typeBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800';
+                renderFillGroup(q, contentDiv);
+            } else if (q.type === 'matching') {
+                typeBadge.textContent = '🔗 Read & Match';
+                typeBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800';
+                renderMatching(q, contentDiv);
+            }
+        }
+
+        function renderMCQ(q, container) {
+            const shuffledOptions = shuffle(q.options);
+            const displaySentence = q.q.replace('_____', '<span id="mcq-blank" class="inline-block min-w-[70px] border-b-2 border-blue-500 text-blue-600 px-2 mx-1 font-extrabold">...</span>');
+
+            container.innerHTML = `
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-8 leading-relaxed text-center">
+                    ${displaySentence}
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+                    ${shuffledOptions.map(opt => `
+                        <button onclick="checkMCQ(this, '${opt.replace(/'/g, "\\'")}', '${q.answer.replace(/'/g, "\\'")}')"
+                            class="option-btn py-4 px-6 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-400 text-lg font-bold text-slate-800 shadow-sm cursor-pointer">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function checkMCQ(btn, selected, correct) {
+            const buttons = document.querySelectorAll('#question-content .option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            const blank = document.getElementById('mcq-blank');
+            if (blank) blank.textContent = selected;
+
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.remove('hidden');
+
+            if (selected === correct) {
+                btn.classList.remove('bg-slate-50', 'border-slate-200');
+                btn.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white', 'correct-pulse');
+                if (blank) {
+                    blank.classList.remove('text-blue-600', 'border-blue-500');
+                    blank.classList.add('text-emerald-600', 'border-emerald-500');
+                }
+                feedbackBox.className = 'mt-6 p-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                feedbackBox.innerHTML = '<span>✅</span><span>Great job! That is correct.</span>';
+                totalScore += 1;
+                updateScoreUI();
+            } else {
+                btn.classList.remove('bg-slate-50', 'border-slate-200');
+                btn.classList.add('bg-rose-500', 'border-rose-600', 'text-white');
+                buttons.forEach(b => {
+                    if (b.textContent.trim() === correct) {
+                        b.classList.remove('bg-slate-50', 'border-slate-200');
+                        b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                    }
+                });
+                if (blank) {
+                    blank.classList.remove('text-blue-600', 'border-blue-500');
+                    blank.classList.add('text-rose-600', 'border-rose-500');
+                }
+                feedbackBox.className = 'mt-6 p-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3 bg-rose-50 text-rose-800 border border-rose-200';
+                feedbackBox.innerHTML = `<span>❌</span><span>Oops! The correct answer is <strong class="underline">${correct}</strong>.</span>`;
+            }
+
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function renderFillGroup(q, container) {
+            const wordBankHTML = q.wordBank.map(word => `
+                <span class="px-3.5 py-1.5 bg-amber-50 border border-amber-200 text-amber-900 font-bold text-sm rounded-xl shadow-sm">
+                    ${word}
+                </span>
+            `).join('');
+
+            const rowsHTML = q.items.map((item, idx) => {
+                const optionsHTML = ['<option value="">Choose...</option>', ...q.wordBank.map(w => `<option value="${w}">${w}</option>`)].join('');
+                const sentenceHTML = item.sentence.replace('_____', `
+                    <select id="fill-select-${idx}" class="mx-1 px-3 py-1.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 font-bold text-blue-900 focus:outline-none focus:border-blue-500 transition cursor-pointer">
+                        ${optionsHTML}
+                    </select>
+                `);
+                return `
+                    <div id="fill-row-${idx}" class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-base sm:text-lg font-medium text-slate-800">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                            <span>${sentenceHTML}</span>
+                        </div>
+                        <span id="fill-status-${idx}" class="text-sm font-bold"></span>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">${q.title}</h3>
+                <div class="flex flex-wrap gap-2 mb-6 p-3 bg-white rounded-2xl border border-dashed border-amber-300">
+                    <span class="text-xs font-bold text-amber-600 uppercase tracking-wider w-full mb-1">Word Bank:</span>
+                    ${wordBankHTML}
+                </div>
+                <div class="space-y-3 mb-6">
+                    ${rowsHTML}
+                </div>
+                <button id="check-fill-btn" onclick="checkFillGroup()" class="w-full sm:w-auto px-8 py-3.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-2xl shadow-md transition cursor-pointer">
+                    Check Answers ✓
+                </button>
+            `;
+        }
+
+        function checkFillGroup() {
+            const q = quizItems[currentIndex];
+            let allAnswered = true;
+            q.items.forEach((_, idx) => {
+                if (!document.getElementById(`fill-select-${idx}`).value) allAnswered = false;
+            });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            if (!allAnswered) {
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.className = 'mt-6 p-4 rounded-2xl font-bold text-sm flex items-center gap-3 bg-amber-50 text-amber-800 border border-amber-200';
+                feedbackBox.innerHTML = '<span>⚠️</span><span>Please choose a word for every blank first!</span>';
+                return;
+            }
+
+            let correctCount = 0;
+            q.items.forEach((item, idx) => {
+                const select = document.getElementById(`fill-select-${idx}`);
+                const row = document.getElementById(`fill-row-${idx}`);
+                const status = document.getElementById(`fill-status-${idx}`);
+                select.disabled = true;
+
+                if (select.value === item.answer) {
+                    correctCount++;
+                    row.className = 'p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-base sm:text-lg font-medium text-emerald-900';
+                    select.className = 'mx-1 px-3 py-1.5 rounded-xl border-2 border-emerald-500 bg-white font-bold text-emerald-700';
+                    status.innerHTML = '✅ Correct';
+                } else {
+                    row.className = 'p-3.5 sm:p-4 rounded-2xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-base sm:text-lg font-medium text-rose-900';
+                    select.className = 'mx-1 px-3 py-1.5 rounded-xl border-2 border-rose-500 bg-white font-bold text-rose-700';
+                    status.innerHTML = `❌ (${item.answer})`;
+                }
+            });
+
+            totalScore += correctCount;
+            updateScoreUI();
+
+            document.getElementById('check-fill-btn').classList.add('hidden');
+            feedbackBox.classList.remove('hidden');
+            feedbackBox.className = correctCount === q.items.length
+                ? 'mt-6 p-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3 bg-emerald-50 text-emerald-800 border border-emerald-200'
+                : 'mt-6 p-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3 bg-blue-50 text-blue-800 border border-blue-200';
+            feedbackBox.innerHTML = `<span>${correctCount === q.items.length ? '🎉' : '👍'}</span><span>You got <strong>${correctCount} out of ${q.items.length}</strong> right!</span>`;
+
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function renderMatching(q, container) {
+            matchSelections = { left: null, right: null };
+            matchedCount = 0;
+            matchScoreForThisQuestion = 0;
+
+            const leftItems = q.pairs.map((p, i) => ({ id: i, text: p.left }));
+            const rightItems = shuffle(q.pairs.map((p, i) => ({ id: i, text: p.right })));
+
+            container.innerHTML = `
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">${q.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mb-6">Tap a sentence on the left, then tap its matching ending on the right.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-3" id="match-left-col">
+                        ${leftItems.map(item => `
+                            <button onclick="selectMatch('left', ${item.id}, this)" data-id="${item.id}"
+                                class="match-btn-left w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-blue-400 font-semibold text-sm sm:text-base transition cursor-pointer">
+                                ${item.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="space-y-3" id="match-right-col">
+                        ${rightItems.map(item => `
+                            <button onclick="selectMatch('right', ${item.id}, this)" data-id="${item.id}"
+                                class="match-btn-right w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 font-semibold text-sm sm:text-base transition cursor-pointer">
+                                ${item.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMatch(side, id, btn) {
+            if (btn.disabled) return;
+
+            const sideClass = side === 'left' ? '.match-btn-left' : '.match-btn-right';
+            document.querySelectorAll(sideClass).forEach(b => {
+                if (!b.disabled) {
+                    b.classList.remove('border-blue-500', 'bg-blue-100', 'text-blue-900', 'ring-2', 'ring-blue-200');
+                }
+            });
+
+            btn.classList.add('border-blue-500', 'bg-blue-100', 'text-blue-900', 'ring-2', 'ring-blue-200');
+            matchSelections[side] = { id, btn };
+
+            if (matchSelections.left && matchSelections.right) {
+                const left = matchSelections.left;
+                const right = matchSelections.right;
+                const feedbackBox = document.getElementById('feedback-box');
+
+                if (left.id === right.id) {
+                    [left.btn, right.btn].forEach(b => {
+                        b.disabled = true;
+                        b.classList.remove('border-blue-500', 'bg-blue-100', 'text-blue-900', 'ring-2', 'ring-blue-200', 'bg-slate-50', 'border-slate-200');
+                        b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'opacity-90', 'cursor-default');
+                    });
+                    matchedCount++;
+                    matchScoreForThisQuestion++;
+                    totalScore += 1;
+                    updateScoreUI();
+
+                    feedbackBox.classList.remove('hidden');
+                    feedbackBox.className = 'mt-6 p-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    feedbackBox.innerHTML = '<span>✅</span><span>Nice match!</span>';
+
+                    const totalPairs = quizItems[currentIndex].pairs.length;
+                    if (matchedCount === totalPairs) {
+                        feedbackBox.innerHTML = '<span>🎉</span><span>All pairs matched! Great work!</span>';
+                        document.getElementById('next-btn').classList.remove('hidden');
+                    }
+                } else {
+                    [left.btn, right.btn].forEach(b => {
+                        b.classList.remove('border-blue-500', 'bg-blue-100', 'text-blue-900', 'ring-2', 'ring-blue-200');
+                        b.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                        setTimeout(() => {
+                            if (!b.disabled) {
+                                b.classList.remove('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                            }
+                        }, 550);
+                    });
+                    feedbackBox.classList.remove('hidden');
+                    feedbackBox.className = 'mt-6 p-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 bg-rose-50 text-rose-800 border border-rose-200';
+                    feedbackBox.innerHTML = '<span>❌</span><span>Not a match, try again!</span>';
+                }
+
+                matchSelections = { left: null, right: null };
+            }
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < quizItems.length) renderQuestion();
+            else showResults();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const pct = Math.round((totalScore / totalPossiblePoints) * 100);
+            document.getElementById('final-score').textContent = totalScore;
+            document.getElementById('final-total').textContent = `out of ${totalPossiblePoints}`;
+            document.getElementById('final-percent').textContent = `${pct}%`;
+
+            const emoji = document.getElementById('result-emoji');
+            const title = document.getElementById('result-title');
+            const subtitle = document.getElementById('result-subtitle');
+
+            if (pct >= 90) {
+                emoji.textContent = '🏆';
+                title.textContent = 'Superstar! Excellent Work!';
+                subtitle.textContent = 'You mastered the Grade 4 English exercises!';
+            } else if (pct >= 70) {
+                emoji.textContent = '🌟';
+                title.textContent = 'Great Job!';
+                subtitle.textContent = 'You did really well. A little more practice and you will get 100%!';
+            } else {
+                emoji.textContent = '💪';
+                title.textContent = 'Good Effort!';
+                subtitle.textContent = 'Try again to beat your score!';
+            }
+        }
+
+        function copyShareLink() {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const msg = document.getElementById('copy-msg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 2500);
+        }
+    </script>
+</body>
+</html>
